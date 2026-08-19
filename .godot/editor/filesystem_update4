@@ -1,0 +1,8 @@
+res://scenes/level.tscn
+res://resources/ground_tileset.tres
+res://scripts/player.gd
+res://scenes/inimigo.tscn
+res://scenes/player.tscn
+res://scripts/placa.gd
+res://scripts/cereja.gd
+res://scripts/inimigo.gd

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c526ioqdthqs3"]
+
+[ext_resource type="Script" uid="uid://lj4w6ci2qbhk" path="res://scripts/inimigo.gd" id="1_scr"]
+[ext_resource type="Texture2D" uid="uid://c8leolix2yeho" path="res://artes/Personagem e Inimigos/frog/Spritesheets/frog-jump.png" id="2_61lki"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61lki"]
+atlas = ExtResource("2_61lki")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21tsg"]
+atlas = ExtResource("2_61lki")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_inimigo"]
+animations = [{
+"frames": [{
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_61lki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21tsg")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Rect_corpo"]
+size = Vector2(26, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_hitbox"]
+size = Vector2(45.5, 23.5)
+
+[node name="Inimigo" type="CharacterBody2D" unique_id=1739868917]
+script = ExtResource("1_scr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1598421905]
+sprite_frames = SubResource("SpriteFrames_inimigo")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.49890316
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1619185264]
+position = Vector2(0, 4)
+shape = SubResource("Rect_corpo")
+
+[node name="RayRight" type="RayCast2D" parent="." unique_id=2125427697]
+position = Vector2(0, 4)
+target_position = Vector2(20, 0)
+
+[node name="RayLeft" type="RayCast2D" parent="." unique_id=1578697746]
+position = Vector2(0, 4)
+target_position = Vector2(-20, 0)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1190635780]
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox" unique_id=2060469007]
+position = Vector2(0, 4)
+shape = SubResource("Rect_hitbox")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
